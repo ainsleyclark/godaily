@@ -37,3 +37,19 @@ Deferred:
 - Alerting when a cron returns 500: needs a product call (Slack alert? a CI-style check?). I'll raise it after L5 passes.
 - Skill nit: verify.md says ERROR records are labelled as errors from webkit v0.14.3 on. Tonight shows that's still wrong at the Vercel level. Grep for `"level":"ERROR"` or `Collect failed` instead.
 Next due: L1 2026-11-30, L2 2026-11-30, L5 2026-11-30 (if #337 is merged), L6 steer (waiting), L3 2026-12-02
+
+### Run 2026-11-30
+Chose: Production was healthy, so I worked on the due loops (L1, L2, L5) first. There were no steer replies. #317 is blocked on the L6 steer, so I fixed the one part of #319 with a single obvious answer (Medium tracking URLs), and asked for steers on the rest. I skipped the improvement review again (see Deferred).
+Did:
+- Production: 0 runtime errors in 24h (98 info lines). healthz ok. The 01:00 collect and 02:00 build both ran. Draft 146 (30 Nov) has a subject, an intro and 24 items, with no duplicates and no job ads. All 3 Mastodon titles are cut at 80 characters, and 2 Mastodon items are off-topic (game and emulator posts): #319, not urgent. Issue 145 (27 Nov) was sent at 08:00 after a manual re-run.
+- L1 passed: posts 632–634 (drafted 27 Nov 07:17, after the deploy) all end with the featured Subscribe line. The eval shows 0 truncated and 0 over the limit. My 27 Nov "can't tell" was wrong: posts were drafted that day. https://github.com/ainsleyclark/godaily/pull/330#issuecomment-7268741268
+- L2: can't tell yet. The recap publishes at 14:00, and `social_post_metrics` only lists published posts. Moved to 1 Dec.
+- #341 (Ainsley's idle-timeout fix for #336) is merged. There have been 0 `EOF` log lines since its deploy, against 129 in the 4 days before. Added loop L7 (final check 4 Dec). Asked a steer on the fate of #337 (L9): https://github.com/ainsleyclark/godaily/issues/336#issuecomment-7268741560
+- Opened draft PR https://github.com/ainsleyclark/godaily/pull/342: strip Medium's `?source=rss------golang-5` from item URLs (#319, tracking-URL part). The test failed first. `go test ./...` passes and golangci-lint v2.15.0 reports 0 issues. Added loop L8.
+- Asked a steer on #319 Mastodon title truncation (L10): https://github.com/ainsleyclark/godaily/issues/319#issuecomment-7268741854
+- CI on `main` is green (PR and Migrate for 9800b3d; nightly backups succeed). No Dependabot PRs. There are 2 open autopilot PRs (#337, #342).
+Deferred:
+- Improvement review: metrics are still untrusted, and Ainsley already has 3 open steers (L6, L9, L10). Adding up to 3 idea issues now would bury them. I'll run it on the first night with spare budget after the L6 reply, or by Fri 4 Dec at the latest.
+- #319 off-topic Mastodon posts: a source-filtering call, which I'll raise after L10. #317 parts 1, 3 and 4 wait on L6.
+- Skill nit: `social_post_metrics` doesn't return unpublished drafts. So social copy drafted at 02:00 can only be checked after its publish cron (featured 10:00, rotation 14:00), not in the 04:17 run. verify.md implies otherwise.
+Next due: L2, L6, L9, L10 2026-12-01; L3, L8 2026-12-02 (L8 if #342 is merged); L5, L7 2026-12-04
