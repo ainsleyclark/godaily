@@ -85,3 +85,37 @@ func TestMedium_Fetch(t *testing.T) {
 		})
 	}
 }
+
+func TestMediumItem_Transform_URL(t *testing.T) {
+	t.Parallel()
+
+	tt := map[string]struct {
+		input string
+		want  string
+	}{
+		"RSS Source Param Stripped": {
+			input: "https://medium.com/@serifcolakel/why-coding-agents-skip-documentation-692e6a730b2a?source=rss------golang-5",
+			want:  "https://medium.com/@serifcolakel/why-coding-agents-skip-documentation-692e6a730b2a",
+		},
+		"Other Params Kept": {
+			input: "https://medium.com/p/abc?sk=123&source=rss------golang-5",
+			want:  "https://medium.com/p/abc?sk=123",
+		},
+		"No Query": {
+			input: "https://medium.com/p/abc",
+			want:  "https://medium.com/p/abc",
+		},
+		"Unparseable Left Alone": {
+			input: "://bad url",
+			want:  "://bad url",
+		},
+	}
+
+	for name, test := range tt {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			got := mediumItem{Link: test.input, PubDate: "Mon, 27 Apr 2026 19:06:22 GMT"}.Transform()
+			assert.Equal(t, test.want, got.URL)
+		})
+	}
+}

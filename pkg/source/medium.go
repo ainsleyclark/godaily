@@ -7,6 +7,7 @@ package source
 import (
 	"context"
 	"encoding/xml"
+	"net/url"
 	"time"
 
 	"github.com/ainsleyclark/godaily/pkg/domain/news"
@@ -49,7 +50,7 @@ func (i mediumItem) Transform() news.Item {
 	return news.Item{
 		Source: news.SourceMedium,
 		Title:  i.Title,
-		URL:    i.Link,
+		URL:    stripMediumTracking(i.Link),
 		Author: &news.Author{
 			Name: i.Creator,
 		},
@@ -58,6 +59,24 @@ func (i mediumItem) Transform() news.Item {
 		Score:     news.ScoreOf(news.SourceMedium, news.TagArticle, 0, false),
 		Published: published.UTC(),
 	}
+}
+
+// stripMediumTracking removes the "source" query parameter Medium appends to
+// every RSS link (e.g. ?source=rss------golang-5), so digests and social posts
+// carry the clean article URL. Other parameters are kept, and a link that
+// can't be parsed is returned unchanged.
+func stripMediumTracking(link string) string {
+	u, err := url.Parse(link)
+	if err != nil || u.RawQuery == "" {
+		return link
+	}
+	q := u.Query()
+	if !q.Has("source") {
+		return link
+	}
+	q.Del("source")
+	u.RawQuery = q.Encode()
+	return u.String()
 }
 
 type mediumRSS struct {
