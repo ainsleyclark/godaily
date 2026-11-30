@@ -77,10 +77,10 @@
       "kind": "verify",
       "ref": "https://github.com/ainsleyclark/godaily/pull/342",
       "check": "Every Medium item collected on or after the first collect after deploy has a url with no source= query parameter (at least one Medium item exists)",
-      "due": "2026-12-02",
+      "due": "2026-12-01",
       "status": "open",
       "attempts": 0,
-      "notes": "Waiting on merge (draft PR opened 30 Nov). First observable: 01:00 collect after deploy."
+      "notes": "Merged 30 Nov 16:08 UTC. First observable: 1 Dec 01:00 collect, 02:00 draft. Check Medium item URLs in the 1 Dec draft."
     },
     {
       "id": "L9",
