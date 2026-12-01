@@ -53,3 +53,18 @@ Deferred:
 - #319 off-topic Mastodon posts: a source-filtering call, which I'll raise after L10. #317 parts 1, 3 and 4 wait on L6.
 - Skill nit: `social_post_metrics` doesn't return unpublished drafts. So social copy drafted at 02:00 can only be checked after its publish cron (featured 10:00, rotation 14:00), not in the 04:17 run. verify.md implies otherwise.
 Next due: L2, L6, L9, L10 2026-12-01; L3, L8 2026-12-02 (L8 if #342 is merged); L5, L7 2026-12-04
+
+### Run 2026-12-01
+Chose: Production was healthy, so I went to the due loops (L2, L8), then Ainsley's reply on #336, which answered L9. There's no bug PR tonight: #317 waits on L6 and #319's truncation on L10, and the other #319 parts (golang-nuts mailjet links, same story twice in one issue) need a judgement call. I deferred the improvement review again so the steers stay on top.
+Did:
+- Production: 0 runtime errors in 24h (1096 info lines), and no `"level":"ERROR"` lines in 24h. healthz ok. The 01:00 collect and 02:00 build both ran. Draft 147 (1 Dec) has a subject, an intro and 26 items, with no duplicates or job ads. Two titles are cut (items 30003 and 29858, see #319): not urgent.
+- L2 passed: recap posts 641–643 are whole, end with the recap Subscribe line, are within limits, and have no jobs items. https://github.com/ainsleyclark/godaily/pull/330#issuecomment-7300629731 (#330 is labelled `verified`.)
+- L8 passed: all 10 Medium items from the 1 Dec collect (29977–29986) have clean URLs, and all 10 before the deploy have `?source=`. https://github.com/ainsleyclark/godaily/pull/342#issuecomment-7300630448 (#342 is now `verified`, no longer `verify-pending`.)
+- L9 answered: Ainsley wants a retry mechanism for build, collect and the key workflows (30 Nov 16:09). Opened #344 with a follow-up steer on the approach (L11): https://github.com/ainsleyclark/godaily/issues/344. Removed `needs-steer` from #336. https://github.com/ainsleyclark/godaily/issues/336#issuecomment-7300638928
+- #319 evidence: item 30003's title is cut at the first `.` of "v0.51.1", which matters for L10's option 2. https://github.com/ainsleyclark/godaily/issues/319#issuecomment-7300639448
+- L7 early check: still 0 `EOF` log lines since #341 deployed.
+- CI on `main`: `lint` failed on 8c9f6fe (#342's merge). It's a flake: `proxy.golang.org` returned a stream INTERNAL_ERROR while downloading fogleman/gg, and every other job passed. I didn't re-run it. Dependabot PR #343 (go-minor-patch group, 3 updates) is open and its checks are green. I haven't merged it.
+Deferred:
+- Improvement review: 3 steers are open (L6, L10, L11). I'll run it on Fri 4 Dec, as committed last run.
+- #319 golang-nuts mailjet `msgid` links and same-story-twice dedupe: whether mailjet msgid permalinks are actually broken, and which copy to keep, are judgement calls. I'll raise them after L10 is answered.
+Next due: L3 2026-12-02; L5, L6, L7, L10, L11 2026-12-04
