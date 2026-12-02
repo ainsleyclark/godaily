@@ -1,26 +1,50 @@
-# Autopilot: nightly self-healing and improvement
+# Autopilot: nightly self-healing, one problem at a time
 
 Every weeknight, a Claude Code scheduled task runs the `autopilot` skill
 (`.claude/skills/autopilot/SKILL.md`) against this repository. It:
 
-1. **Heals**: finds production problems (Vercel logs, health check, tonight's
-   draft before the 08:00 send), opens `bug` issues with evidence, and opens
-   small **draft** PRs for bugs that are safe to fix without a decision.
-2. **Verifies**: checks in production, in a later run, that each merged fix
-   actually worked, and records the evidence on the PR.
-3. **Improves** (about weekly): scores the AI copy with offline evals and
-   proposes up to three ideas for reach, data or content quality.
-4. **Reports**: DMs Ainsley on Slack when there's news, plus a Friday summary.
+1. **Watches production**: Vercel logs, the health check and tonight's draft
+   before the 08:00 send. If something is broken, it opens a `bug` issue and
+   messages Ainsley straight away.
+2. **Fixes one problem at a time**: it takes the top issue from an ordered
+   backlog, fixes it (as a draft PR) or asks one question, and waits for
+   Ainsley to merge or answer.
+3. **Checks the fix in production** on the next run, then moves straight on to
+   the next backlog item. Longer checks ("no failures for a week") carry on
+   quietly in the background.
+4. **Reports** on Slack only when Ainsley has to act or something broke, plus
+   a short Friday summary.
 
-GitHub is the source of truth, in three places:
+GitHub is the source of truth, in two places:
 
 | Where | What |
 |---|---|
-| [`autopilot/state`](https://github.com/ainsleyclark/godaily/tree/autopilot/state) branch | `state.json` (the checks the autopilot is waiting on, plus flags) and `log.md` (one entry per run). Never merged; Vercel deploys are off for it. |
-| **Autopilot journal** issue ([#333](https://github.com/ainsleyclark/godaily/issues/333)) | Readable view, regenerated from `state.json` every run. Comment there to steer it ("drop L3"). |
-| GitHub Project board | What's in flight, built automatically from labels. The autopilot never writes to it. |
+| [`autopilot/state`](https://github.com/ainsleyclark/godaily/tree/autopilot/state) branch | `state.json` (focus, backlog, checks and flags) and `log.md` (one entry per run). Never merged; Vercel deploys are off for it. |
+| **Autopilot journal** issue ([#333](https://github.com/ainsleyclark/godaily/issues/333)) | Readable dashboard, regenerated from `state.json` every run: Your move, Working on, Background checks, Backlog, Done. Comment there to steer ("focus #347", "drop #351", "pause"). |
 
 Ainsley always merges.
+
+## The one-at-a-time rule (Dec 2026)
+
+The first week of the autopilot (26 Nov to 2 Dec) opened 7 PRs, 3 issues, 5
+questions and 13 checks, and posted about 27 comments. Two umbrella issues
+(#317, #319) each held 4 to 6 unrelated problems, and messages used internal
+check ids (L3, L7). It was hard to follow. So, from 3 Dec:
+
+- **One focus issue.** At most one open autopilot PR and one open question,
+  never both. Everything else waits in the backlog (label `backlog`), and the
+  autopilot doesn't comment there.
+- **One issue = one problem.** #317 and #319 were split into one issue each.
+- **The focus is done after its first production check**, usually the next
+  morning. Longer windows become quiet background checks, so the pace is about
+  one issue every one or two days, limited by merges.
+- **No internal ids** in anything Ainsley reads. Every autopilot comment starts
+  with `**Autopilot:**`, because runs post as Ainsley's GitHub account.
+- **Slack only when he has to act or something broke**, plus Fridays. At most
+  6 lines.
+- The Project board and most labels were dropped. Labels in use: `autopilot`,
+  `backlog`, `bug`.
+- The weekly improvement review only runs when the backlog is empty.
 
 ## Why it's built this way
 
@@ -33,15 +57,14 @@ Each choice comes from published experience of running agents unattended:
 | Every PR states how it will be verified **before** merge | The same post's "sprint contracts": agree what "done" looks like before writing code. |
 | A fixed checklist and priority list, not an AI "manager" | Anthropic, [*Project Vend phase 2*](https://www.anthropic.com/research/project-vend-2): "bureaucracy matters". A same-model supervisor shared the worker's blind spots. |
 | Deterministic checks first, and never weaken tests | Spotify Honk ([part 3](https://engineering.atspotify.com/2025/12/feedback-loops-background-coding-agents-part-3)) saw agents delete failing tests to pass CI. Anthropic's [reward-hacking research](https://www.anthropic.com/research/emergent-misalignment-reward-hacking). |
-| Pause by labelling the issue and asking, then move on | Runs can't wait for a reply. Agent-initiated stops are a real form of oversight ([*Measuring agent autonomy*](https://www.anthropic.com/research/measuring-agent-autonomy)). |
+| Pause by asking one question on the focus issue, and wait | Runs can't wait for a reply, and one open question at a time keeps the answer easy. Agent-initiated stops are a real form of oversight ([*Measuring agent autonomy*](https://www.anthropic.com/research/measuring-agent-autonomy)). |
 | Human merges, CI gates | Stripe [Minions](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2): agent-written, human-reviewed PRs. |
 | Offline evals before live A/B tests | About 300 subscribers and about 23 LinkedIn impressions a post can only detect huge effects. Offline evals of the AI copy have as much data as we want. |
 
 ## Decisions (Nov 2026)
 
-- **One scheduled task, one run per weeknight.** The skill decides what matters
-  using a fixed priority list: broken production, then due verifications, then
-  answered steers, then bugs, then (about weekly) improvement review.
+- **One scheduled task, one run per weeknight.** Each run checks production,
+  runs due checks, then moves the single focus issue forward.
 - **Ainsley always merges.** No auto-merge.
   - **Revisit around late Dec 2026**: consider auto-merging tiny bug fixes
     once there's a month of track record (PRs merged unchanged, verification
@@ -57,7 +80,8 @@ Each choice comes from published experience of running agents unattended:
 - **Goal is a scorecard of four**: confirmed subscribers, real reader clicks,
   social reach and content quality. Each experiment picks one primary metric.
   The other three are guardrails it must not hurt.
-- **Slack**: a DM only when there's news, plus a Friday summary.
+- **Slack**: a message in #ainsley-automations (plus a phone push) only when
+  Ainsley has to act or something broke, plus a Friday summary.
 
 ## Guardrails
 
@@ -72,12 +96,12 @@ Each choice comes from published experience of running agents unattended:
   (`.github/settings.yml`), and runs act as Ainsley's GitHub identity. Turning
   on required checks plus `enforce_admins: true` would make "never push to
   `main`" a hard rule.
-- **WIP limit**: no new PRs while 3 or more `autopilot` PRs are open.
+- **WIP limit**: one focus issue, with at most one open PR or one open question.
 
 ## Phase 2: experiments infrastructure (after #317 is verified)
 
-When the metrics can be trusted, the autopilot opens a `needs-steer` issue to
-build this. It's a schema change, so it asks first.
+When the metrics can be trusted, the autopilot adds an issue to the backlog
+proposing this. It's a schema change, so it asks first.
 
 - **Definitions** in `pkg/data/experiments.yaml`, embedded like
   `conferences.yaml` and validated in `pkg/data/data_test.go`: `slug`,
@@ -105,25 +129,12 @@ stamps, GitHub issues and git history.
 
 1. Merge the PR that adds the skill.
 2. Create the scheduled task (Mon–Fri, about 04:17 UTC, fresh session each run,
-   prompt "Run the autopilot skill."). Connectors: GoDaily, Slack, Vercel and
-   GitHub only.
-3. Optional: add a GitHub **Issue → labeled** trigger to the same task in
-   the web UI, so adding `go-ahead` starts a run straight away instead of
+   prompt "Run the autopilot skill."). Connectors: GoDaily, Slack and Vercel.
+3. Optional: add a GitHub **Issue comment** trigger to the same task in the web
+   UI, so an answer on the focus issue starts a run straight away instead of
    waiting for the night.
-4. Run it once with **Run now** and check: a journal issue with loops for
-   #330 and #331, a run-log comment, and (because the loops aren't due yet) no
-   DM unless it found something.
-5. Create the Project board (GitHub → Projects → New project → Board):
-   - Columns (the Status field): **Needs you**, **In progress**,
-     **Verifying**, **Done**.
-   - Workflows → **Auto-add to project**: repository `godaily`, filter
-     `is:open label:autopilot,needs-steer,verify-pending,idea,experiment`.
-   - Workflows → **Item closed** and **Pull request merged** → set Status to
-     **Done**.
-   - Optional saved views (tabs): `label:needs-steer`, `label:verify-pending`,
-     `label:idea`.
-   - Put its URL under **Links → Board** in `SKILL.md`, so the Slack DM links
-     it.
+4. Run it once with **Run now** and check the journal issue: it should show
+   one focus, the backlog in order, and no internal ids.
 
 ## Files
 

@@ -25,3 +25,4 @@ runtime effect (docs, tooling).
 - **First observable:** <!-- the first date the code actually runs after deploy, e.g. "Fri 27 Nov, posts drafted at 02:00 UTC" -->
 - **Pass if:** <!-- a concrete, checkable condition -->
 - **Fail if:** <!-- what would show it didn't work -->
+- **Keep watching until:** <!-- optional: a date for a longer quiet check, e.g. "Fri 11 Dec, no failed collects". Leave blank if the first check is enough. -->
