@@ -131,10 +131,12 @@ func TestMastodonTitle(t *testing.T) {
 		in   string
 		want string
 	}{
-		"plain":           {in: "<p>Hello world</p>", want: "Hello world"},
-		"truncates":       {in: "<p>" + strings.Repeat("a", 200) + "</p>", want: strings.Repeat("a", 80)},
-		"first sentence":  {in: "<p>First sentence. Second sentence.</p>", want: "First sentence"},
-		"strips entities": {in: "<p>foo &amp; bar</p>", want: "foo & bar"},
+		"plain":            {in: "<p>Hello world</p>", want: "Hello world"},
+		"keeps long text":  {in: "<p>" + strings.Repeat("a", 200) + "</p>", want: strings.Repeat("a", 200)},
+		"keeps sentences":  {in: "<p>First sentence. Second sentence.</p>", want: "First sentence. Second sentence."},
+		"keeps versions":   {in: "<p>update: ZenZX Developers Release v0.51.1</p>", want: "update: ZenZX Developers Release v0.51.1"},
+		"strips entities":  {in: "<p>foo &amp; bar</p>", want: "foo & bar"},
+		"joins paragraphs": {in: "<p>One</p><p>Two</p>", want: "One Two"},
 	}
 
 	for name, tc := range tt {

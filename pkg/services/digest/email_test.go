@@ -312,3 +312,50 @@ func TestAggregator_SendDigestHelper(t *testing.T) {
 		assert.Equal(t, tags, m.req.Tags)
 	})
 }
+
+func TestToEmailItem_Title(t *testing.T) {
+	t.Parallel()
+
+	long := "I think that my biggest pet peeve in Go codebase is when everybody and their mother writes an email parser"
+
+	tt := map[string]struct {
+		item news.Item
+		want string
+	}{
+		"Mastodon short title unchanged": {
+			item: news.Item{Source: news.SourceMastodon, Title: "Go generics deep dive"},
+			want: "Go generics deep dive",
+		},
+		"Mastodon long title cut at word boundary": {
+			item: news.Item{Source: news.SourceMastodon, Title: long},
+			want: "I think that my biggest pet peeve in Go codebase is when everybody and their…",
+		},
+		"Mastodon version number kept whole": {
+			item: news.Item{Source: news.SourceMastodon, Title: "update: ZenZX Developers Release v0.51.1"},
+			want: "update: ZenZX Developers Release v0.51.1",
+		},
+		"Mastodon single long word cut at limit": {
+			item: news.Item{Source: news.SourceMastodon, Title: strings.Repeat("a", 100)},
+			want: strings.Repeat("a", 80) + "…",
+		},
+		"Mastodon multibyte runes counted as characters": {
+			item: news.Item{Source: news.SourceMastodon, Title: "🔥 " + strings.Repeat("é", 90)},
+			want: "🔥…",
+		},
+		"Other sources untouched": {
+			item: news.Item{Source: news.SourceHN, Title: long},
+			want: long,
+		},
+	}
+
+	for name, tc := range tt {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			got := toEmailItem(tc.item).Title
+			assert.Equal(t, tc.want, got)
+			if tc.item.Source == news.SourceMastodon {
+				assert.LessOrEqual(t, len([]rune(got)), emailTitleMaxLen+1)
+			}
+		})
+	}
+}
