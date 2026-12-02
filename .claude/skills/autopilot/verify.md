@@ -31,9 +31,13 @@ runs the changed code has fired.
 Social copy is **drafted at 02:00** and only published later. So a fix to
 drafting first shows up in posts drafted after the deploy, not in posts
 published after it. `posted_at` currently stores the draft time (#317).
+`social_post_metrics` only lists **published** posts, so copy drafted at 02:00
+can only be checked by a run after its publish cron (featured 10:00, rotation
+14:00): in practice, the next morning's run.
 
 If the code hasn't been exercised yet: the result is **can't tell yet**. Set
-`due` to the first date it will be, and say which cron you're waiting on.
+`due` to the first date it will be, and note which cron you're waiting on in
+the check's `notes`.
 
 ## Data sources
 
@@ -73,7 +77,7 @@ python3 -I .claude/skills/autopilot/evals/social_copy.py <file> --since YYYY-MM-
 `--json` lists each offending post id. Use `--since` with the first draft date
 after the deploy, so old posts don't dilute the result.
 
-## Worked example: the #330 and #331 loops
+## Worked example: the #330 and #331 checks
 
 - **#330 featured footer**: posts with `kind: featured` drafted on or after
   27 Nov 2026. Pass: every platform's text has a `Subscribe:` line whose link
