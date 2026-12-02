@@ -179,7 +179,7 @@
             "due": "2026-12-04",
             "status": "open",
             "attempts": 0,
-            "notes": "Waiting on merge (draft PR opened 2 Dec). First observable: first 01:00 collect after deploy that keeps a Mastodon item (kept 0 on 2 Dec). 2 Dec: #345 merged 06:46 UTC. Background check; tracks issue #348 (close it when this passes)."
+            "notes": "Waiting on merge (draft PR opened 2 Dec). First observable: first 01:00 collect after deploy that keeps a Mastodon item (kept 0 on 2 Dec). 2 Dec: #345 merged 06:46 UTC. Background check; tracks issue #348 (close it when this passes). Merged by Ainsley 2 Dec 06:46 UTC."
         },
         {
             "id": "L13",
@@ -189,7 +189,7 @@
             "due": "2026-12-04",
             "status": "open",
             "attempts": 0,
-            "notes": "Waiting on merge (draft PR opened 2 Dec). First check after the first collect/build post-deploy; final pass needs the window through 11 Dec. The retry path only runs on a failure, so it may not be exercised. 2 Dec: first check for focus #344; pass on the first collect+build after deploy, then the rest of the window to 11 Dec becomes a background check."
+            "notes": "Waiting on merge (draft PR opened 2 Dec). First check after the first collect/build post-deploy; final pass needs the window through 11 Dec. The retry path only runs on a failure, so it may not be exercised. 2 Dec: first check for focus #344; pass on the first collect+build after deploy, then the rest of the window to 11 Dec becomes a background check. 2 Dec 08:55: Ainsley asked for send to be retried too ('go with 1 and make it consistent'); added in a2f49a2. Also verify per the PR's updated Verification block: a sent issue by 08:05 each weekday and no double sends."
         }
     ],
     "closed_loops": []
