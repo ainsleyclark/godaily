@@ -14,7 +14,7 @@ import (
 )
 
 const (
-	// maxJobAttempts is how many times a nightly job runs before the
+	// maxJobAttempts is how many times a nightly job (collect, build, send) runs before the
 	// handler gives up and reports the failure (#344).
 	maxJobAttempts = 3
 
