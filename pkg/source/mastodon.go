@@ -32,7 +32,6 @@ func init() {
 const (
 	mastodonURL           = "https://mastodon.social/api/v1/timelines/tag/golang?limit=40"
 	mastodonMinFavourites = 3
-	mastodonTitleMaxLen   = 80
 )
 
 // NewMastodon creates a Mastodon hashtag-timeline client.
@@ -92,20 +91,15 @@ func (s mastodonStatus) Transform() news.Item {
 
 var mastodonTagRe = regexp.MustCompile(`<[^>]*>`)
 
-// mastodonTitle strips HTML, unescapes entities, takes the first line, and
-// truncates to mastodonTitleMaxLen runes so titles stay one-liner-friendly.
+// mastodonTitle strips HTML, unescapes entities and collapses whitespace.
+// The full text is stored so nothing is lost in the database: the email
+// shortens long Mastodon titles at render time (see digest.toEmailItem).
+// Cutting at the first "." here used to split version numbers such as
+// "v0.51.1" (#319).
 func mastodonTitle(content string) string {
 	clean := mastodonTagRe.ReplaceAllString(content, " ")
 	clean = html.UnescapeString(clean)
-	clean = strings.Join(strings.Fields(clean), " ")
-	if i := strings.IndexAny(clean, "\n.!?"); i > 0 && i < mastodonTitleMaxLen {
-		return strings.TrimSpace(clean[:i])
-	}
-	r := []rune(clean)
-	if len(r) > mastodonTitleMaxLen {
-		return strings.TrimSpace(string(r[:mastodonTitleMaxLen]))
-	}
-	return clean
+	return strings.Join(strings.Fields(clean), " ")
 }
 
 type (

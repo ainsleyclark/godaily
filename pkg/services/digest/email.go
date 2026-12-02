@@ -197,7 +197,7 @@ func toEmailItem(item news.Item) emailItem {
 	return emailItem{
 		URL:            item.URL,
 		ReadOnURL:      readOnURL,
-		Title:          item.Title,
+		Title:          emailTitle(item),
 		Snippet:        item.Snippet,
 		Meta:           strings.Join(parts, " · "),
 		Source:         string(item.Source),
@@ -205,6 +205,38 @@ func toEmailItem(item news.Item) emailItem {
 		SourceLabel:    item.Source.ShortLabel(),
 		MarkURL:        markURL,
 	}
+}
+
+// emailTitleMaxLen is the most characters of a Mastodon title shown in the
+// email, before the ellipsis.
+const emailTitleMaxLen = 80
+
+// emailTitle returns the title to show in the email. Mastodon items store the
+// whole toot as their title, so long ones are cut at the last word boundary
+// within emailTitleMaxLen runes and end with "…". The stored title is
+// untouched. Other sources are returned as is.
+func emailTitle(item news.Item) string {
+	if item.Source != news.SourceMastodon {
+		return item.Title
+	}
+	return truncateAtWord(item.Title, emailTitleMaxLen)
+}
+
+// truncateAtWord shortens s to at most limit runes, cutting at the last space
+// so words stay whole, and appends "…". A single word longer than limit is cut
+// at limit.
+func truncateAtWord(s string, limit int) string {
+	r := []rune(s)
+	if len(r) <= limit {
+		return s
+	}
+	cut := r[:limit]
+	if r[limit] != ' ' {
+		if i := strings.LastIndexByte(string(cut), ' '); i > 0 {
+			cut = []rune(string(cut)[:i])
+		}
+	}
+	return strings.TrimRight(string(cut), " ,;:-–—") + "…"
 }
 
 // buildEmailRequest constructs the outbound email payload for a single
