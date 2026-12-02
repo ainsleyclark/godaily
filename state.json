@@ -1,5 +1,64 @@
 {
     "metrics_trusted": false,
+    "paused": false,
+    "focus": {
+        "issue": 344,
+        "title": "Retry collect and build after failures",
+        "stage": "merge",
+        "pr": 346,
+        "since": "2026-12-02",
+        "notes": "Draft PR #346 opened 2 Dec, waiting for Ainsley to merge. First check: L13."
+    },
+    "backlog": [
+        {
+            "issue": 347,
+            "title": "Email intro names an article that isn't in the issue"
+        },
+        {
+            "issue": 349,
+            "title": "Job posts land in the email's discussion section"
+        },
+        {
+            "issue": 350,
+            "title": "Headline open rate counts opens by event time (needs your answer)"
+        },
+        {
+            "issue": 351,
+            "title": "Most email clicks look automated"
+        },
+        {
+            "issue": 352,
+            "title": "Social posts store the draft time as posted_at"
+        },
+        {
+            "issue": 353,
+            "title": "Bluesky and Mastodon impressions are always 0"
+        },
+        {
+            "issue": 354,
+            "title": "Bluesky titles cut at 80 characters"
+        },
+        {
+            "issue": 355,
+            "title": "Hacker News job items use the first line as the title"
+        },
+        {
+            "issue": 356,
+            "title": "Off-topic Mastodon posts in discussion"
+        },
+        {
+            "issue": 357,
+            "title": "Same story twice in one issue"
+        },
+        {
+            "issue": 358,
+            "title": "golang-nuts links use mailjet message IDs"
+        },
+        {
+            "issue": 359,
+            "title": "Vercel logs failed cron runs at info level"
+        }
+    ],
     "last_improve_review": null,
     "open_loops": [
         {
@@ -48,9 +107,9 @@
             "ref": "https://github.com/ainsleyclark/godaily/pull/337",
             "check": "From deploy to 7 Dec every weekday has a sent issue, no 'Collect failed' with EOF, and any 'retrying existing items' WARN is followed by a successful collect in the same request",
             "due": "2026-12-04",
-            "status": "open",
+            "status": "dropped",
             "attempts": 0,
-            "notes": "Waiting on merge (draft PR opened 27 Nov). First check 30 Nov; final pass needs the window through 7 Dec. 30 Nov: still unmerged; #341 (idle timeout) merged 27 Nov instead and covers the same failure. On hold pending steer L9 on #336. 1 Dec: still unmerged; its fate now depends on L11 (#344). 2 Dec: L11 answered (option 2, in-process retry); #346 covers the same failure, so #337 is probably superseded once #346 merges (Ainsley's call)."
+            "notes": "Waiting on merge (draft PR opened 27 Nov). First check 30 Nov; final pass needs the window through 7 Dec. 30 Nov: still unmerged; #341 (idle timeout) merged 27 Nov instead and covers the same failure. On hold pending steer L9 on #336. 1 Dec: still unmerged; its fate now depends on L11 (#344). 2 Dec: L11 answered (option 2, in-process retry); #346 covers the same failure, so #337 is probably superseded once #346 merges (Ainsley's call). 2 Dec (Ainsley, autopilot clean-up): #337 closed as superseded by #346."
         },
         {
             "id": "L6",
@@ -58,9 +117,9 @@
             "ref": "https://github.com/ainsleyclark/godaily/issues/317#issuecomment-7209785924",
             "check": "Ainsley chooses whether metrics_summary rates count opens by issue send date or by event time",
             "due": "2026-12-04",
-            "status": "waiting",
+            "status": "dropped",
             "attempts": 0,
-            "notes": "Asked 27 Nov. I'd pick 1 (send date). 30 Nov: no reply yet. 1 Dec: no reply. Re-mention in Fri 4 Dec summary (7 days)."
+            "notes": "Asked 27 Nov. I'd pick 1 (send date). 30 Nov: no reply yet. 1 Dec: no reply. Re-mention in Fri 4 Dec summary (7 days). 2 Dec (Ainsley, autopilot clean-up): question moved to backlog issue #350; re-asked when it becomes the focus."
         },
         {
             "id": "L7",
@@ -120,7 +179,7 @@
             "due": "2026-12-04",
             "status": "open",
             "attempts": 0,
-            "notes": "Waiting on merge (draft PR opened 2 Dec). First observable: first 01:00 collect after deploy that keeps a Mastodon item (kept 0 on 2 Dec)."
+            "notes": "Waiting on merge (draft PR opened 2 Dec). First observable: first 01:00 collect after deploy that keeps a Mastodon item (kept 0 on 2 Dec). 2 Dec: #345 merged 06:46 UTC. Background check; tracks issue #348 (close it when this passes)."
         },
         {
             "id": "L13",
@@ -130,7 +189,7 @@
             "due": "2026-12-04",
             "status": "open",
             "attempts": 0,
-            "notes": "Waiting on merge (draft PR opened 2 Dec). First check after the first collect/build post-deploy; final pass needs the window through 11 Dec. The retry path only runs on a failure, so it may not be exercised."
+            "notes": "Waiting on merge (draft PR opened 2 Dec). First check after the first collect/build post-deploy; final pass needs the window through 11 Dec. The retry path only runs on a failure, so it may not be exercised. 2 Dec: first check for focus #344; pass on the first collect+build after deploy, then the rest of the window to 11 Dec becomes a background check."
         }
     ],
     "closed_loops": []

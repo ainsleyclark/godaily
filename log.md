@@ -86,3 +86,16 @@ Deferred:
 - Improvement review: two PRs and a new bug tonight. It stays committed for Fri 4 Dec.
 - #319 job posts in editorial sections: a steer after #345 is verified, so only one #319 question is open at a time.
 Next due: L3 2026-12-03; L5, L6, L7, L12, L13 2026-12-04 (L12 and L13 if merged)
+
+### Simplification 2026-12-02 (manual session with Ainsley)
+Ainsley found the autopilot too hard to follow (about 11 open threads, internal ids like L3 in messages, two umbrella issues mixing problems). Agreed changes, which take effect once the skill PR is merged:
+- One focus issue at a time, at most one open PR or one open question. Everything else waits in `backlog` (ordered in `state.json`, label `backlog`).
+- The focus finishes after its first production check; longer windows become quiet background checks.
+- No internal ids in anything Ainsley reads; every comment starts with `**Autopilot:**`.
+- Slack only when Ainsley has to act or something broke, plus Fridays, at most 6 lines.
+- No Project board, no nightly journal comments, labels reduced to `autopilot`, `backlog`, `bug`.
+Clean-up done today:
+- #319 split into #348 (Mastodon titles, fixed by #345, background check L12), #349, #354, #355, #356, #357, #358. Closed.
+- #317 split into #350 (the open rate question, was L6), #351, #352, #353. Closed.
+- #336 closed (fixed by #341; retry continues on #344; info-level logging is #359). #337 closed as superseded by #346 (L5 dropped).
+- Focus: #344, stage `merge` (PR #346). Background checks: L3 (#331), L7 (#341), L12 (#345). Backlog starts with #347.
