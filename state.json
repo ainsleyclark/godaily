@@ -1,117 +1,137 @@
 {
-  "metrics_trusted": false,
-  "last_improve_review": null,
-  "open_loops": [
-    {
-      "id": "L1",
-      "kind": "verify",
-      "ref": "https://github.com/ainsleyclark/godaily/pull/330",
-      "check": "Featured posts drafted on or after 27 Nov 2026 end with a Subscribe line (utm_campaign=featured) on all 3 platforms, untruncated",
-      "due": "2026-11-30",
-      "status": "passed",
-      "attempts": 1,
-      "notes": "Deployed 26 Nov ~07:42 UTC; 26 Nov posts were drafted at 02:00 by the old code. 27 Nov: can't tell, no posts drafted 27 Nov because collect failed (#336); re-check with 30 Nov drafts (attempt 2 of 3). 30 Nov: PASSED. Posts 632-634 (issue 145) were drafted 27 Nov 07:17 UTC by a manual re-run after deploy; all 3 end with Subscribe utm_campaign=featured; eval: 0 truncated, 0 over limit. Control 629-631 (old code) have none. Evidence: https://github.com/ainsleyclark/godaily/pull/330#issuecomment-7268741268"
-    },
-    {
-      "id": "L2",
-      "kind": "verify",
-      "ref": "https://github.com/ainsleyclark/godaily/pull/330",
-      "check": "Monday recap is whole (no …), ends with Subscribe line (utm_campaign=recap), has no jobs-tagged items, and is within platform limits",
-      "due": "2026-12-01",
-      "status": "passed",
-      "attempts": 1,
-      "notes": "30 Nov 04:30: can't tell yet, today's recap was drafted 02:00 but publishes at 14:00 and social_post_metrics only lists published posts. Check 1 Dec. 1 Dec: PASSED. Recap posts 641-643 (W48, drafted 30 Nov 02:00) all end with Subscribe utm_campaign=recap; no ellipsis; eval 0 truncated, 0 over limit; linked items 28862/29199/29029 all tagged article. Links still carry Medium ?source= (pre-#342 items, tracked on #319). Evidence: https://github.com/ainsleyclark/godaily/pull/330#issuecomment-7300629731"
-    },
-    {
-      "id": "L3",
-      "kind": "verify",
-      "ref": "https://github.com/ainsleyclark/godaily/pull/331",
-      "check": "Wednesday community post promotes a specific upcoming event (title, date/time, event link) or is skipped; no directory-style entry like post 628",
-      "due": "2026-12-02",
-      "status": "open",
-      "attempts": 0,
-      "notes": ""
-    },
-    {
-      "id": "L4",
-      "kind": "verify",
-      "ref": "https://github.com/ainsleyclark/godaily/pull/334",
-      "check": "metrics_summary open_rate and click_rate are within ±0.01 of the delivery-weighted per-issue rates (Σunique_opens/Σdelivered and Σunique_clicks/Σdelivered from list_issue_engagement) for the same window",
-      "due": "2026-11-30",
-      "status": "failed",
-      "attempts": 1,
-      "notes": "Waiting on merge (draft PR opened 26 Nov). Baseline for 2026-10-27..2026-11-26: summary open 0.0399 / click 0.0219, weighted per-issue 0.454 / 0.140. Rates are computed at read time, so it can be checked as soon as the merge is deployed. 27 Nov: merged+deployed (dpl_HMFej9i5, f1622e0). Same window: summary open 0.4756 vs weighted 0.4548 (diff 0.021, fails), click 0.1414 vs 0.1404 (ok). Residual is window semantics (event time vs send date); steer asked on #317 (L6)."
-    },
-    {
-      "id": "L5",
-      "kind": "verify",
-      "ref": "https://github.com/ainsleyclark/godaily/pull/337",
-      "check": "From deploy to 7 Dec every weekday has a sent issue, no 'Collect failed' with EOF, and any 'retrying existing items' WARN is followed by a successful collect in the same request",
-      "due": "2026-12-04",
-      "status": "open",
-      "attempts": 0,
-      "notes": "Waiting on merge (draft PR opened 27 Nov). First check 30 Nov; final pass needs the window through 7 Dec. 30 Nov: still unmerged; #341 (idle timeout) merged 27 Nov instead and covers the same failure. On hold pending steer L9 on #336. 1 Dec: still unmerged; its fate now depends on L11 (#344)."
-    },
-    {
-      "id": "L6",
-      "kind": "steer",
-      "ref": "https://github.com/ainsleyclark/godaily/issues/317#issuecomment-7209785924",
-      "check": "Ainsley chooses whether metrics_summary rates count opens by issue send date or by event time",
-      "due": "2026-12-04",
-      "status": "waiting",
-      "attempts": 0,
-      "notes": "Asked 27 Nov. I'd pick 1 (send date). 30 Nov: no reply yet. 1 Dec: no reply. Re-mention in Fri 4 Dec summary (7 days)."
-    },
-    {
-      "id": "L7",
-      "kind": "verify",
-      "ref": "https://github.com/ainsleyclark/godaily/pull/341",
-      "check": "From deploy (27 Nov ~08:23 UTC) to 4 Dec there are zero 'v2/pipeline\": EOF' or 'unexpected EOF' errors on any route, and every weekday has a sent issue",
-      "due": "2026-12-04",
-      "status": "open",
-      "attempts": 0,
-      "notes": "Ainsley's PR. 30 Nov early check: 0 EOF log lines 27 Nov 08:25 to 30 Nov 04:20 vs 129 in the 4 days before (127 resend webhook). 27 Nov issue 145 sent; 30 Nov draft 146 built. 1 Dec early check: still 0 EOF lines through 1 Dec 04:20; 1 Dec collect+build ran (draft 147, 26 items)."
-    },
-    {
-      "id": "L8",
-      "kind": "verify",
-      "ref": "https://github.com/ainsleyclark/godaily/pull/342",
-      "check": "Every Medium item collected on or after the first collect after deploy has a url with no source= query parameter (at least one Medium item exists)",
-      "due": "2026-12-01",
-      "status": "passed",
-      "attempts": 0,
-      "notes": "Merged 30 Nov 16:08 UTC. First observable: 1 Dec 01:00 collect, 02:00 draft. Check Medium item URLs in the 1 Dec draft. 1 Dec: PASSED. 1 Dec 01:00 collect ran on dpl_5aLHk2 (8c9f6fe); all 10 new Medium items 29977-29986 have no source= param; control 29798-29807 all do. Evidence: https://github.com/ainsleyclark/godaily/pull/342#issuecomment-7300630448"
-    },
-    {
-      "id": "L9",
-      "kind": "steer",
-      "ref": "https://github.com/ainsleyclark/godaily/issues/336#issuecomment-7268741560",
-      "check": "Ainsley chooses whether to close, keep or park PR #337 now that #341 is merged",
-      "due": "2026-12-01",
-      "status": "passed",
-      "attempts": 0,
-      "notes": "Asked 30 Nov. I'd pick 3 (park until L7 on 4 Dec). Answered 30 Nov 16:09 on #336: wants a retry mechanism for build, collect and key workflows, not just the DB. Opened #344 to track it with a follow-up steer on the approach (L11). #337 stays open until then. https://github.com/ainsleyclark/godaily/issues/336#issuecomment-7300638928"
-    },
-    {
-      "id": "L10",
-      "kind": "steer",
-      "ref": "https://github.com/ainsleyclark/godaily/issues/319#issuecomment-7268741854",
-      "check": "Ainsley chooses how long Mastodon titles are shortened (word boundary, first sentence, or AI headline)",
-      "due": "2026-12-04",
-      "status": "waiting",
-      "attempts": 0,
-      "notes": "Asked 30 Nov. I'd pick 1 (word boundary + ellipsis). 1 Dec: no reply. Added evidence: item 30003 title cut at first '.' in 'v0.51.1', which option 2 would worsen. https://github.com/ainsleyclark/godaily/issues/319#issuecomment-7300639448"
-    },
-    {
-      "id": "L11",
-      "kind": "steer",
-      "ref": "https://github.com/ainsleyclark/godaily/issues/344",
-      "check": "Ainsley chooses how collect and build retry after transient failures (catch-up cron runs, in-process retry, or both)",
-      "due": "2026-12-04",
-      "status": "waiting",
-      "attempts": 0,
-      "notes": "Asked 1 Dec, following his L9 answer. I'd pick 1 (catch-up crons)."
-    }
-  ],
-  "closed_loops": []
+    "metrics_trusted": false,
+    "last_improve_review": null,
+    "open_loops": [
+        {
+            "id": "L1",
+            "kind": "verify",
+            "ref": "https://github.com/ainsleyclark/godaily/pull/330",
+            "check": "Featured posts drafted on or after 27 Nov 2026 end with a Subscribe line (utm_campaign=featured) on all 3 platforms, untruncated",
+            "due": "2026-11-30",
+            "status": "passed",
+            "attempts": 1,
+            "notes": "Deployed 26 Nov ~07:42 UTC; 26 Nov posts were drafted at 02:00 by the old code. 27 Nov: can't tell, no posts drafted 27 Nov because collect failed (#336); re-check with 30 Nov drafts (attempt 2 of 3). 30 Nov: PASSED. Posts 632-634 (issue 145) were drafted 27 Nov 07:17 UTC by a manual re-run after deploy; all 3 end with Subscribe utm_campaign=featured; eval: 0 truncated, 0 over limit. Control 629-631 (old code) have none. Evidence: https://github.com/ainsleyclark/godaily/pull/330#issuecomment-7268741268"
+        },
+        {
+            "id": "L2",
+            "kind": "verify",
+            "ref": "https://github.com/ainsleyclark/godaily/pull/330",
+            "check": "Monday recap is whole (no …), ends with Subscribe line (utm_campaign=recap), has no jobs-tagged items, and is within platform limits",
+            "due": "2026-12-01",
+            "status": "passed",
+            "attempts": 1,
+            "notes": "30 Nov 04:30: can't tell yet, today's recap was drafted 02:00 but publishes at 14:00 and social_post_metrics only lists published posts. Check 1 Dec. 1 Dec: PASSED. Recap posts 641-643 (W48, drafted 30 Nov 02:00) all end with Subscribe utm_campaign=recap; no ellipsis; eval 0 truncated, 0 over limit; linked items 28862/29199/29029 all tagged article. Links still carry Medium ?source= (pre-#342 items, tracked on #319). Evidence: https://github.com/ainsleyclark/godaily/pull/330#issuecomment-7300629731"
+        },
+        {
+            "id": "L3",
+            "kind": "verify",
+            "ref": "https://github.com/ainsleyclark/godaily/pull/331",
+            "check": "Wednesday community post promotes a specific upcoming event (title, date/time, event link) or is skipped; no directory-style entry like post 628",
+            "due": "2026-12-03",
+            "status": "open",
+            "attempts": 1,
+            "notes": "2 Dec 04:30: can't tell yet, the community post publishes at 14:00 and social_post_metrics only lists published posts. Draft 148 carries 2 timely meetups (30139 Thursday Go, 30138 Golang Birmingham, both Thu 3 Dec). Check 3 Dec (attempt 1 of 3). https://github.com/ainsleyclark/godaily/pull/331#issuecomment-7334898470"
+        },
+        {
+            "id": "L4",
+            "kind": "verify",
+            "ref": "https://github.com/ainsleyclark/godaily/pull/334",
+            "check": "metrics_summary open_rate and click_rate are within ±0.01 of the delivery-weighted per-issue rates (Σunique_opens/Σdelivered and Σunique_clicks/Σdelivered from list_issue_engagement) for the same window",
+            "due": "2026-11-30",
+            "status": "failed",
+            "attempts": 1,
+            "notes": "Waiting on merge (draft PR opened 26 Nov). Baseline for 2026-10-27..2026-11-26: summary open 0.0399 / click 0.0219, weighted per-issue 0.454 / 0.140. Rates are computed at read time, so it can be checked as soon as the merge is deployed. 27 Nov: merged+deployed (dpl_HMFej9i5, f1622e0). Same window: summary open 0.4756 vs weighted 0.4548 (diff 0.021, fails), click 0.1414 vs 0.1404 (ok). Residual is window semantics (event time vs send date); steer asked on #317 (L6)."
+        },
+        {
+            "id": "L5",
+            "kind": "verify",
+            "ref": "https://github.com/ainsleyclark/godaily/pull/337",
+            "check": "From deploy to 7 Dec every weekday has a sent issue, no 'Collect failed' with EOF, and any 'retrying existing items' WARN is followed by a successful collect in the same request",
+            "due": "2026-12-04",
+            "status": "open",
+            "attempts": 0,
+            "notes": "Waiting on merge (draft PR opened 27 Nov). First check 30 Nov; final pass needs the window through 7 Dec. 30 Nov: still unmerged; #341 (idle timeout) merged 27 Nov instead and covers the same failure. On hold pending steer L9 on #336. 1 Dec: still unmerged; its fate now depends on L11 (#344). 2 Dec: L11 answered (option 2, in-process retry); #346 covers the same failure, so #337 is probably superseded once #346 merges (Ainsley's call)."
+        },
+        {
+            "id": "L6",
+            "kind": "steer",
+            "ref": "https://github.com/ainsleyclark/godaily/issues/317#issuecomment-7209785924",
+            "check": "Ainsley chooses whether metrics_summary rates count opens by issue send date or by event time",
+            "due": "2026-12-04",
+            "status": "waiting",
+            "attempts": 0,
+            "notes": "Asked 27 Nov. I'd pick 1 (send date). 30 Nov: no reply yet. 1 Dec: no reply. Re-mention in Fri 4 Dec summary (7 days)."
+        },
+        {
+            "id": "L7",
+            "kind": "verify",
+            "ref": "https://github.com/ainsleyclark/godaily/pull/341",
+            "check": "From deploy (27 Nov ~08:23 UTC) to 4 Dec there are zero 'v2/pipeline\": EOF' or 'unexpected EOF' errors on any route, and every weekday has a sent issue",
+            "due": "2026-12-04",
+            "status": "open",
+            "attempts": 0,
+            "notes": "Ainsley's PR. 30 Nov early check: 0 EOF log lines 27 Nov 08:25 to 30 Nov 04:20 vs 129 in the 4 days before (127 resend webhook). 27 Nov issue 145 sent; 30 Nov draft 146 built. 1 Dec early check: still 0 EOF lines through 1 Dec 04:20; 1 Dec collect+build ran (draft 147, 26 items). 2 Dec early check: still 0 EOF log lines since deploy (27 Nov 08:20 to 2 Dec 04:20); 2 Dec collect+build ran (draft 148, 31 items)."
+        },
+        {
+            "id": "L8",
+            "kind": "verify",
+            "ref": "https://github.com/ainsleyclark/godaily/pull/342",
+            "check": "Every Medium item collected on or after the first collect after deploy has a url with no source= query parameter (at least one Medium item exists)",
+            "due": "2026-12-01",
+            "status": "passed",
+            "attempts": 0,
+            "notes": "Merged 30 Nov 16:08 UTC. First observable: 1 Dec 01:00 collect, 02:00 draft. Check Medium item URLs in the 1 Dec draft. 1 Dec: PASSED. 1 Dec 01:00 collect ran on dpl_5aLHk2 (8c9f6fe); all 10 new Medium items 29977-29986 have no source= param; control 29798-29807 all do. Evidence: https://github.com/ainsleyclark/godaily/pull/342#issuecomment-7300630448"
+        },
+        {
+            "id": "L9",
+            "kind": "steer",
+            "ref": "https://github.com/ainsleyclark/godaily/issues/336#issuecomment-7268741560",
+            "check": "Ainsley chooses whether to close, keep or park PR #337 now that #341 is merged",
+            "due": "2026-12-01",
+            "status": "passed",
+            "attempts": 0,
+            "notes": "Asked 30 Nov. I'd pick 3 (park until L7 on 4 Dec). Answered 30 Nov 16:09 on #336: wants a retry mechanism for build, collect and key workflows, not just the DB. Opened #344 to track it with a follow-up steer on the approach (L11). #337 stays open until then. https://github.com/ainsleyclark/godaily/issues/336#issuecomment-7300638928"
+        },
+        {
+            "id": "L10",
+            "kind": "steer",
+            "ref": "https://github.com/ainsleyclark/godaily/issues/319#issuecomment-7268741854",
+            "check": "Ainsley chooses how long Mastodon titles are shortened (word boundary, first sentence, or AI headline)",
+            "due": "2026-12-04",
+            "status": "passed",
+            "attempts": 0,
+            "notes": "Asked 30 Nov. I'd pick 1 (word boundary + ellipsis). 1 Dec: no reply. Added evidence: item 30003 title cut at first '.' in 'v0.51.1', which option 2 would worsen. https://github.com/ainsleyclark/godaily/issues/319#issuecomment-7300639448 Answered 1 Dec 05:31 on #319: option 1, 'but ensure it's only truncated on emails, not in the db'. Acted 2 Dec: draft PR #345 (loop L12). https://github.com/ainsleyclark/godaily/issues/319#issuecomment-7334858482"
+        },
+        {
+            "id": "L11",
+            "kind": "steer",
+            "ref": "https://github.com/ainsleyclark/godaily/issues/344",
+            "check": "Ainsley chooses how collect and build retry after transient failures (catch-up cron runs, in-process retry, or both)",
+            "due": "2026-12-04",
+            "status": "passed",
+            "attempts": 0,
+            "notes": "Asked 1 Dec, following his L9 answer. I'd pick 1 (catch-up crons). Answered 1 Dec 05:33 on #344: 'keep it simple and do 2 right now'. Acted 2 Dec: draft PR #346 (loop L13). https://github.com/ainsleyclark/godaily/issues/344#issuecomment-7334890142"
+        },
+        {
+            "id": "L12",
+            "kind": "verify",
+            "ref": "https://github.com/ainsleyclark/godaily/pull/345",
+            "check": "Mastodon items collected after deploy store the whole toot as the title (not cut at 80 chars or at the first '.'), and the email shows titles over 80 chars cut at a word boundary with an ellipsis",
+            "due": "2026-12-04",
+            "status": "open",
+            "attempts": 0,
+            "notes": "Waiting on merge (draft PR opened 2 Dec). First observable: first 01:00 collect after deploy that keeps a Mastodon item (kept 0 on 2 Dec)."
+        },
+        {
+            "id": "L13",
+            "kind": "verify",
+            "ref": "https://github.com/ainsleyclark/godaily/pull/346",
+            "check": "From deploy to 11 Dec every weekday has a draft by 02:05 UTC, and every 'failed, retrying' log line is followed by a successful collect or build in the same request",
+            "due": "2026-12-04",
+            "status": "open",
+            "attempts": 0,
+            "notes": "Waiting on merge (draft PR opened 2 Dec). First check after the first collect/build post-deploy; final pass needs the window through 11 Dec. The retry path only runs on a failure, so it may not be exercised."
+        }
+    ],
+    "closed_loops": []
 }

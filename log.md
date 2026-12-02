@@ -68,3 +68,21 @@ Deferred:
 - Improvement review: 3 steers are open (L6, L10, L11). I'll run it on Fri 4 Dec, as committed last run.
 - #319 golang-nuts mailjet `msgid` links and same-story-twice dedupe: whether mailjet msgid permalinks are actually broken, and which copy to keep, are judgement calls. I'll raise them after L10 is answered.
 Next due: L3 2026-12-02; L5, L6, L7, L10, L11 2026-12-04
+
+### Run 2026-12-02
+Chose: Production was healthy, so I went to the due loop (L3), then the two steers Ainsley answered on 1 Dec (L10 on #319, L11 on #344). Answered steers rank above open bugs, so both PRs tonight went to them. The draft check turned up a new bug (the intro cites articles that aren't in the issue), which I logged with a fix plan for the next run.
+Did:
+- Production: 0 runtime errors in 24h (1113 info lines), and no `"level":"ERROR"` lines. healthz ok. The 01:00 collect and 02:00 build both ran. Draft 148 (2 Dec) has a subject, an intro and 31 items, with no duplicates.
+- New bug #347: the intro describes items that aren't in the issue. Draft 148's intro cites item 30100 (macOS plist parser, `in_digest: false`), and sent issue 147 cited item 29945 (Pomerium outage, `in_digest: false`). The cause is that `build.go` calls the AI with all 75 window items before `SelectForDigest` caps them to 31. Not urgent: the send can't be stopped from here, and the issue is otherwise fine. https://github.com/ainsleyclark/godaily/issues/347
+- L10 answered (option 1, truncate in the email only): draft PR https://github.com/ainsleyclark/godaily/pull/345. Mastodon titles store the full toot; the email cuts them at a word boundary with an ellipsis. Tests failed first. Added loop L12.
+- L11 answered (option 2, in-process retry): draft PR https://github.com/ainsleyclark/godaily/pull/346. Collect and build retry up to 3 times within a 180s budget; send isn't retried. Tests failed first. Added loop L13. #337 is probably superseded (Ainsley's call).
+- Both PRs: `go test ./...` passes and golangci-lint v2.15.0 reports 0 issues.
+- L3: can't tell yet, because the community post publishes at 14:00. Moved to 3 Dec (attempt 1). https://github.com/ainsleyclark/godaily/pull/331#issuecomment-7334898470
+- #319 evidence: 2 job posts in draft 148's `discussion` section (30095 "Who's Hiring", 30094 "Looking for study buddy"). https://github.com/ainsleyclark/godaily/issues/319#issuecomment-7334898235
+- L7 early check: still 0 `EOF` log lines since #341 deployed.
+- CI on `main` (8c9f6fe): unchanged since last run, `lint` failed on a proxy.golang.org flake and every other job passed. Dependabot #343 is still open and green. I haven't merged it.
+Deferred:
+- #347 fix: the PR budget is spent. I'll open it on 3 Dec.
+- Improvement review: two PRs and a new bug tonight. It stays committed for Fri 4 Dec.
+- #319 job posts in editorial sections: a steer after #345 is verified, so only one #319 question is open at a time.
+Next due: L3 2026-12-03; L5, L6, L7, L12, L13 2026-12-04 (L12 and L13 if merged)
