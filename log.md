@@ -99,3 +99,22 @@ Clean-up done today:
 - #317 split into #350 (the open rate question, was L6), #351, #352, #353. Closed.
 - #336 closed (fixed by #341; retry continues on #344; info-level logging is #359). #337 closed as superseded by #346 (L5 dropped).
 - Focus: #344, stage `merge` (PR #346). Background checks: L3 (#331), L7 (#341), L12 (#345). Backlog starts with #347.
+
+### Run 2026-12-03
+Focus: #344 Retry collect and build after failures, stage merge (no change: PR #346 still a draft waiting for Ainsley's merge)
+Did:
+- Production: 0 runtime errors in 24h (928 info lines). healthz ok. 01:00 collect and 02:00 build both ran on dpl_BTmCRyg1 (6f94e79). Draft 149 (3 Dec) has a subject, an intro and 29 items. The intro only names stories that are in the issue (Laravel Go/Rust, Arkoren, Go 1.27.5 pre-announcement, TinyGo 0.45, exportdata proposal). Issue 148 sent 2 Dec 08:00.
+- #331 community post check passed on the skip branch: no community post on Wed 2 Dec ("No drafts to publish"), because the only meetups were 1 day out. https://github.com/ainsleyclark/godaily/pull/331#issuecomment-7367508036
+- #341 background check: still 0 `EOF` log lines since deploy. Final check Fri 4 Dec.
+- No Slack message: nothing broke, nothing failed, and Ainsley was already told about #346 on 2 Dec.
+Noticed:
+- #357 (same story twice): TinyGo 0.45 appears twice in draft 149, as Mastodon item 30286 and Bluesky item 30191 (plus Reddit 30096 in issue 148 the day before).
+- #358 (mailjet links): draft 149 item 30290 (Go 1.27.5 security pre-announcement) links to a `msgid/...%40mailjet.com` URL.
+- #348/#345: Mastodon item 30286's stored title is the full toot including split URL text ("https:// tinygo.org/...") and "# tinygo" hashtag fragments. Expected under #345 (whole toot stored), but the email's 80-char cut will show "https:// tinygo.org/blog/..." mid-title. Check on 4 Dec; possibly a new problem (toot text not cleaned of links and hashtags).
+- Draft 149 has a golangbridge question about migrating a SQL Server database (30257), off-topic for Go. Similar to #356 but a different source; not filed.
+- A second production deployment of 6f94e79 (dpl_CJRV1GTk) was created at 02:00:57 UTC 3 Dec, during the build. Same commit, so harmless.
+- CI on `main` (6f94e79): all jobs green. Dependabot #343 still open, not merged.
+Prep (#347, intro names a missing article):
+- In `pkg/services/digest/build.go`, `synthesiseDigestMeta` (line ~51) receives `sections` from all window items (46 on 3 Dec), while `news.SelectForDigest` (line ~86) runs after and caps to 29. Fix: compute `selected` first and pass `groupIntoSections(selected)` to `synthesiseDigestMeta`. This also cuts input tokens. Test: a build with more items than the cap, asserting the AI request only contains selected items. #346 wraps Build in a retry, so branch after #346 merges to avoid conflicts.
+Skill notes:
+- verify.md doesn't say how to tell whether a Wednesday community skip was legitimate. The answer is in `community.go` (meetups 3-21 days out from curated `meetups.yaml`, conferences 7-42 days out); worth a line in the #331 worked example.
