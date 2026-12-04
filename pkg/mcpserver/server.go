@@ -89,6 +89,7 @@ func New(d Deps) *mcp.Server {
 		WebsiteURL: env.AppURL,
 	}, &mcp.ServerOptions{
 		Instructions: instructions,
+		Capabilities: capabilities(),
 	})
 
 	t := &tools{deps: d}
@@ -97,6 +98,20 @@ func New(d Deps) *mcp.Server {
 	t.registerMetrics(s)
 
 	return s
+}
+
+// capabilities returns the capabilities advertised to clients.
+//
+// The tool list is fixed at startup, so tools.listChanged is false. The SDK
+// defaults it to true whenever tools are registered, which leads clients on
+// the 2026-07-28 protocol to open a "subscriptions/listen" stream to hear
+// about changes. That stream is a POST meant to stay open indefinitely; on
+// Vercel each one ran to maxDuration (300s at 2 GB) and ended in a 504.
+func capabilities() *mcp.ServerCapabilities {
+	return &mcp.ServerCapabilities{
+		Logging: &mcp.LoggingCapabilities{},
+		Tools:   &mcp.ToolCapabilities{ListChanged: false},
+	}
 }
 
 // tools carries the dependencies shared by every tool handler.

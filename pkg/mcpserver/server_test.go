@@ -44,6 +44,8 @@ func TestServer_Initialize(t *testing.T) {
 	assert.Equal(t, Version, init.ServerInfo.Version)
 	assert.Contains(t, init.Instructions, "GoDaily")
 	require.NotNil(t, init.Capabilities.Tools)
+	assert.False(t, init.Capabilities.Tools.ListChanged,
+		"the tool list is fixed; advertising listChanged makes clients open subscriptions/listen")
 }
 
 func TestServer_ListTools(t *testing.T) {
