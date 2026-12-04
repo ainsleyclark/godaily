@@ -118,3 +118,21 @@ Prep (#347, intro names a missing article):
 - In `pkg/services/digest/build.go`, `synthesiseDigestMeta` (line ~51) receives `sections` from all window items (46 on 3 Dec), while `news.SelectForDigest` (line ~86) runs after and caps to 29. Fix: compute `selected` first and pass `groupIntoSections(selected)` to `synthesiseDigestMeta`. This also cuts input tokens. Test: a build with more items than the cap, asserting the AI request only contains selected items. #346 wraps Build in a retry, so branch after #346 merges to avoid conflicts.
 Skill notes:
 - verify.md doesn't say how to tell whether a Wednesday community skip was legitimate. The answer is in `community.go` (meetups 3-21 days out from curated `meetups.yaml`, conferences 7-42 days out); worth a line in the #331 worked example.
+
+### Run 2026-12-04
+Focus: #344 Retry collect and build after failures, stage merge (no change: PR #346 still a draft waiting for Ainsley's merge since 2 Dec)
+Did:
+- Production: 0 runtime errors in 24h (1061 info lines). healthz ok. 01:00 collect and 02:00 build both ran on dpl_BPjLu4fn (6f94e79). Draft 150 (4 Dec) has a subject, an intro and 32 items; the intro only names stories in the issue (Go 1.27.5 pre-announcement 30385, net/http proposal 30370, Laravel Go OpenAPI generator 30389). Issue 149 sent 3 Dec 08:00.
+- #345 Mastodon titles check passed: item 30286 stores the whole 179-char toot; the email cut lands on a word boundary. #345 labelled verified, #348 closed. https://github.com/ainsleyclark/godaily/pull/345#issuecomment-7401081182
+- New bug #361: Mastodon titles keep broken link and hashtag fragments (`https:// tinygo.org/...`, `# tinygo`), so 30286's email title ends on a dangling `https://…`. Added to the backlog. https://github.com/ainsleyclark/godaily/issues/361
+- #341 background check: still 0 `EOF` log lines (3 Dec 04:00 to 4 Dec 04:20). Can't close it yet, because the window includes today's 08:00 send. Re-check Mon 7 Dec.
+- Friday summary posted to Slack.
+Noticed:
+- #355 (HN job titles): draft 150 items 30347 and 30350 run the first line into the company line ("Full timeAt Tandem Health...", "Full-time/ContractWe build AgentBus...").
+- #357-adjacent: the Go 1.27.5 pre-announcement leads draft 150 (Reddit 30385) after being in issue 149 the day before (golang-nuts 30290). That's a repeat across days, not within one issue, so it's not #357. Not filed.
+- Draft 150 has off-topic items: 30427 (MongoDB for SQL developers), 30434 (generic debugging video), 30372 (pentest framework). Not filed.
+- Production gets a redeploy of the same commit 6f94e79 almost daily (3 Dec 02:00, 3 Dec ~08:00, 4 Dec 02:01). Harmless so far; possibly a deploy hook. Not filed.
+- CI on `main` (6f94e79): all green. #346 head a2f49a2: all green. Dependabot #343 still open, not merged.
+Prep: #347 prep from 3 Dec still stands (pass `groupIntoSections(selected)` to `synthesiseDigestMeta`; branch after #346 merges).
+Skill notes:
+- verify.md's "When code is actually running" could say that production is redeployed with the same commit almost daily, so "the newest deployment" isn't the merge's deployment; match by commit SHA.

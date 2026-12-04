@@ -7,7 +7,7 @@
     "stage": "merge",
     "pr": 346,
     "since": "2026-12-02",
-    "notes": "Draft PR #346 opened 2 Dec (send retry added 2 Dec 08:54 at Ainsley's request), waiting for Ainsley to merge. First check: L13. Slack reminder sent 2 Dec; next mention Fri 4 Dec summary."
+    "notes": "Draft PR #346 opened 2 Dec (send retry added 2 Dec 08:54 at Ainsley's request), waiting for Ainsley to merge. First check: L13. Slack reminder sent 2 Dec; next mention Fri 4 Dec summary. 4 Dec: still an unmerged draft, no new review comments; mentioned in the Fri 4 Dec summary."
   },
   "backlog": [
     {
@@ -57,6 +57,10 @@
     {
       "issue": 359,
       "title": "Vercel logs failed cron runs at info level"
+    },
+    {
+      "issue": 361,
+      "title": "Mastodon titles keep broken link and hashtag fragments"
     }
   ],
   "last_improve_review": null,
@@ -126,10 +130,10 @@
       "kind": "verify",
       "ref": "https://github.com/ainsleyclark/godaily/pull/341",
       "check": "From deploy (27 Nov ~08:23 UTC) to 4 Dec there are zero 'v2/pipeline\": EOF' or 'unexpected EOF' errors on any route, and every weekday has a sent issue",
-      "due": "2026-12-04",
+      "due": "2026-12-07",
       "status": "open",
-      "attempts": 0,
-      "notes": "Ainsley's PR. 30 Nov early check: 0 EOF log lines 27 Nov 08:25 to 30 Nov 04:20 vs 129 in the 4 days before (127 resend webhook). 27 Nov issue 145 sent; 30 Nov draft 146 built. 1 Dec early check: still 0 EOF lines through 1 Dec 04:20; 1 Dec collect+build ran (draft 147, 26 items). 2 Dec early check: still 0 EOF log lines since deploy (27 Nov 08:20 to 2 Dec 04:20); 2 Dec collect+build ran (draft 148, 31 items). 3 Dec early check: 0 EOF log lines 2 Dec 04:00 to 3 Dec 04:20; issue 148 sent 2 Dec 08:00; 3 Dec collect+build ran (draft 149, 29 items)."
+      "attempts": 1,
+      "notes": "Ainsley's PR. 30 Nov early check: 0 EOF log lines 27 Nov 08:25 to 30 Nov 04:20 vs 129 in the 4 days before (127 resend webhook). 27 Nov issue 145 sent; 30 Nov draft 146 built. 1 Dec early check: still 0 EOF lines through 1 Dec 04:20; 1 Dec collect+build ran (draft 147, 26 items). 2 Dec early check: still 0 EOF log lines since deploy (27 Nov 08:20 to 2 Dec 04:20); 2 Dec collect+build ran (draft 148, 31 items). 3 Dec early check: 0 EOF log lines 2 Dec 04:00 to 3 Dec 04:20; issue 148 sent 2 Dec 08:00; 3 Dec collect+build ran (draft 149, 29 items). 4 Dec: can't tell yet for the last day. 0 EOF log lines 3 Dec 04:00 to 4 Dec 04:20; issue 149 sent 3 Dec 08:00; 4 Dec collect+build ran (draft 150, 32 items) but the 4 Dec send is at 08:00. Re-check Mon 7 Dec for the 4 Dec send (attempt 1 of 3)."
     },
     {
       "id": "L8",
@@ -177,19 +181,19 @@
       "ref": "https://github.com/ainsleyclark/godaily/pull/345",
       "check": "Mastodon items collected after deploy store the whole toot as the title (not cut at 80 chars or at the first '.'), and the email shows titles over 80 chars cut at a word boundary with an ellipsis",
       "due": "2026-12-04",
-      "status": "open",
+      "status": "passed",
       "attempts": 0,
-      "notes": "Waiting on merge (draft PR opened 2 Dec). First observable: first 01:00 collect after deploy that keeps a Mastodon item (kept 0 on 2 Dec). 2 Dec: #345 merged 06:46 UTC. Background check; tracks issue #348 (close it when this passes). Merged by Ainsley 2 Dec 06:46 UTC. 3 Dec prep (not due): 3 Dec 01:00 collect on dpl_BTmCRyg1 (6f94e79, includes #345) kept 1 Mastodon item, 30286 (TinyGo 0.45), stored with the whole toot as title (about 150 chars). Check the email rendering on 4 Dec."
+      "notes": "Waiting on merge (draft PR opened 2 Dec). First observable: first 01:00 collect after deploy that keeps a Mastodon item (kept 0 on 2 Dec). 2 Dec: #345 merged 06:46 UTC. Background check; tracks issue #348 (close it when this passes). Merged by Ainsley 2 Dec 06:46 UTC. 3 Dec prep (not due): 3 Dec 01:00 collect on dpl_BTmCRyg1 (6f94e79, includes #345) kept 1 Mastodon item, 30286 (TinyGo 0.45), stored with the whole toot as title (about 150 chars). Check the email rendering on 4 Dec. 4 Dec: PASSED. 30286 is the only Mastodon item since deploy (4 Dec collect kept 0 of 3); stored title is the whole 179-char toot, not cut at 80 or at '0.45'; email rule gives '...blog post! https://…' (word boundary). #345 labelled verified, #348 closed. Link/hashtag fragments filed as #361. https://github.com/ainsleyclark/godaily/pull/345#issuecomment-7401081182"
     },
     {
       "id": "L13",
       "kind": "verify",
       "ref": "https://github.com/ainsleyclark/godaily/pull/346",
       "check": "From deploy to 11 Dec every weekday has a draft by 02:05 UTC, and every 'failed, retrying' log line is followed by a successful collect or build in the same request",
-      "due": "2026-12-04",
+      "due": "2026-12-07",
       "status": "open",
       "attempts": 0,
-      "notes": "Waiting on merge (draft PR opened 2 Dec). First check after the first collect/build post-deploy; final pass needs the window through 11 Dec. The retry path only runs on a failure, so it may not be exercised. 2 Dec: first check for focus #344; pass on the first collect+build after deploy, then the rest of the window to 11 Dec becomes a background check. 2 Dec 08:55: Ainsley asked for send to be retried too ('go with 1 and make it consistent'); added in a2f49a2. Also verify per the PR's updated Verification block: a sent issue by 08:05 each weekday and no double sends. 3 Dec: #346 still an unmerged draft; no new review comments. Ainsley was told on Slack 2 Dec."
+      "notes": "Waiting on merge (draft PR opened 2 Dec). First check after the first collect/build post-deploy; final pass needs the window through 11 Dec. The retry path only runs on a failure, so it may not be exercised. 2 Dec: first check for focus #344; pass on the first collect+build after deploy, then the rest of the window to 11 Dec becomes a background check. 2 Dec 08:55: Ainsley asked for send to be retried too ('go with 1 and make it consistent'); added in a2f49a2. Also verify per the PR's updated Verification block: a sent issue by 08:05 each weekday and no double sends. 3 Dec: #346 still an unmerged draft; no new review comments. Ainsley was told on Slack 2 Dec. 4 Dec: #346 still an unmerged draft; can't run until merged and deployed."
     }
   ],
   "closed_loops": []
