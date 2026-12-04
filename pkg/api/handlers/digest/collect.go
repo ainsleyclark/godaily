@@ -36,7 +36,12 @@ import (
 func (h *Handler) Collect(c *webkit.Context) error {
 	ctx := c.Context()
 
-	resp, err := h.runner.Collect(ctx, digest.CollectOptions{})
+	var resp digest.CollectResponse
+	err := h.withRetry(ctx, "Collect", func() error {
+		var collectErr error
+		resp, collectErr = h.runner.Collect(ctx, digest.CollectOptions{})
+		return collectErr
+	})
 	if err != nil {
 		h.slack.MustSend(ctx, slack.Error("Collect failed", err))
 		slog.ErrorContext(ctx, "Collect failed", "err", err)

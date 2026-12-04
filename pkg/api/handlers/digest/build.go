@@ -36,7 +36,7 @@ func (h *Handler) Build(c *webkit.Context) error {
 		return api.OK(c, http.StatusOK, nil, "Skipped build — weekend")
 	}
 
-	if err := h.runner.Build(ctx, now); err != nil {
+	if err := h.withRetry(ctx, "Build", func() error { return h.runner.Build(ctx, now) }); err != nil {
 		slog.ErrorContext(ctx, "Build failed", "err", err)
 		return api.Error(c, http.StatusInternalServerError, "Failed to build digest")
 	}

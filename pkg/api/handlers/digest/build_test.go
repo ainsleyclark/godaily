@@ -71,11 +71,33 @@ func TestBuild(t *testing.T) {
 
 			req := httptest.NewRequest(http.MethodGet, "/digest/build", nil)
 			deps := setup(t, req)
-			deps.Runner.EXPECT().Build(gomock.Any(), gomock.Any()).Return(errors.New("boom"))
+			deps.Runner.EXPECT().Build(gomock.Any(), gomock.Any()).
+				Return(errors.New("boom")).
+				Times(maxJobAttempts)
 
 			_ = deps.Handler.Build(deps.Context)
 
 			assert.Equal(t, http.StatusInternalServerError, deps.Recorder.Code)
+		})
+	})
+
+	t.Run("Retries a failed build and succeeds", func(t *testing.T) {
+		t.Parallel()
+
+		synctest.Test(t, func(t *testing.T) {
+			time.Sleep(48 * time.Hour)
+
+			req := httptest.NewRequest(http.MethodGet, "/digest/build", nil)
+			deps := setup(t, req)
+			gomock.InOrder(
+				deps.Runner.EXPECT().Build(gomock.Any(), gomock.Any()).Return(errors.New("anthropic: overloaded")),
+				deps.Runner.EXPECT().Build(gomock.Any(), gomock.Any()).Return(nil),
+			)
+
+			err := deps.Handler.Build(deps.Context)
+
+			assert.NoError(t, err)
+			assert.Equal(t, http.StatusOK, deps.Recorder.Code)
 		})
 	})
 

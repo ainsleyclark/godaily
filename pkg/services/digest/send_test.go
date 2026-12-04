@@ -74,6 +74,8 @@ func TestAggregator_SendDigest(t *testing.T) {
 		m := &mockEmail{err: errors.New("send boom")}
 		agg := Service{email: m, issues: issueRepo, items: itemRepo, subscribers: newSubsMock(t)}
 
+		// The send handler retries on error (#344). That is only safe while
+		// errors after the first email are swallowed, as asserted here.
 		require.NoError(t, agg.SendDigest(t.Context(), date, false))
 
 		updated, err := issueRepo.Find(t.Context(), stored.ID)

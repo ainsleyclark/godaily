@@ -39,7 +39,14 @@ func (h *Handler) Send(c *webkit.Context) error {
 
 	today := now.Truncate(24 * time.Hour)
 
-	if err := h.runner.SendDigest(ctx, today, force); err != nil {
+	// Retrying is only safe because SendDigest returns an error solely
+	// before the first email goes out (loading the draft or subscribers).
+	// Batch and status-update failures are logged and return nil, so a
+	// retry can never send twice. Keep it that way, or drop the retry.
+	err := h.withRetry(ctx, "Send digest", func() error {
+		return h.runner.SendDigest(ctx, today, force)
+	})
+	if err != nil {
 		h.slack.MustSend(ctx, slack.Error("Send digest failed", err))
 		slog.ErrorContext(ctx, "Send digest failed", "err", err)
 		return api.Error(c, http.StatusInternalServerError, "Failed to send digest")

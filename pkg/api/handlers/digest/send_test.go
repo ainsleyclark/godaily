@@ -76,11 +76,35 @@ func TestSend(t *testing.T) {
 
 			req := httptest.NewRequest(http.MethodGet, "/digest/send", nil)
 			deps := setup(t, req)
-			deps.Runner.EXPECT().SendDigest(gomock.Any(), gomock.Any(), false).Return(errors.New("send failed"))
+			deps.Runner.EXPECT().SendDigest(gomock.Any(), gomock.Any(), false).
+				Return(errors.New("send failed")).
+				Times(maxJobAttempts)
 
 			_ = deps.Handler.Send(deps.Context)
 
 			assert.Equal(t, http.StatusInternalServerError, deps.Recorder.Code)
+		})
+	})
+
+	t.Run("Retries a failed send and succeeds", func(t *testing.T) {
+		t.Parallel()
+
+		synctest.Test(t, func(t *testing.T) {
+			time.Sleep(48 * time.Hour)
+
+			req := httptest.NewRequest(http.MethodGet, "/digest/send", nil)
+			deps := setup(t, req)
+			gomock.InOrder(
+				deps.Runner.EXPECT().SendDigest(gomock.Any(), gomock.Any(), false).
+					Return(errors.New("listing active subscribers: EOF")),
+				deps.Runner.EXPECT().SendDigest(gomock.Any(), gomock.Any(), false).
+					Return(nil),
+			)
+
+			err := deps.Handler.Send(deps.Context)
+
+			assert.NoError(t, err)
+			assert.Equal(t, http.StatusOK, deps.Recorder.Code)
 		})
 	})
 
