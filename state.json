@@ -7,7 +7,7 @@
     "stage": "merge",
     "pr": 346,
     "since": "2026-12-02",
-    "notes": "Draft PR #346 opened 2 Dec (send retry added 2 Dec 08:54 at Ainsley's request), waiting for Ainsley to merge. First check: L13. Slack reminder sent 2 Dec; next mention Fri 4 Dec summary. 4 Dec: still an unmerged draft, no new review comments; mentioned in the Fri 4 Dec summary."
+    "notes": "Draft PR #346 opened 2 Dec (send retry added 2 Dec 08:54 at Ainsley's request), waiting for Ainsley to merge. First check: L13. Slack reminder sent 2 Dec; next mention Fri 4 Dec summary. 4 Dec: still an unmerged draft, no new review comments; mentioned in the Fri 4 Dec summary. 7 Dec: still an unmerged draft. Ainsley asked on #344 (4 Dec 06:41) whether #346 fixes it; answered yes and pointed at his open review thread on send.go (keep/trim/drop the send-retry comment, asked 4 Dec 10:20). No Slack (no new move)."
   },
   "backlog": [
     {
@@ -61,6 +61,10 @@
     {
       "issue": 361,
       "title": "Mastodon titles keep broken link and hashtag fragments"
+    },
+    {
+      "issue": 363,
+      "title": "LinkedIn self-engagement check always returns 404"
     }
   ],
   "last_improve_review": null,
@@ -131,9 +135,9 @@
       "ref": "https://github.com/ainsleyclark/godaily/pull/341",
       "check": "From deploy (27 Nov ~08:23 UTC) to 4 Dec there are zero 'v2/pipeline\": EOF' or 'unexpected EOF' errors on any route, and every weekday has a sent issue",
       "due": "2026-12-07",
-      "status": "open",
+      "status": "passed",
       "attempts": 1,
-      "notes": "Ainsley's PR. 30 Nov early check: 0 EOF log lines 27 Nov 08:25 to 30 Nov 04:20 vs 129 in the 4 days before (127 resend webhook). 27 Nov issue 145 sent; 30 Nov draft 146 built. 1 Dec early check: still 0 EOF lines through 1 Dec 04:20; 1 Dec collect+build ran (draft 147, 26 items). 2 Dec early check: still 0 EOF log lines since deploy (27 Nov 08:20 to 2 Dec 04:20); 2 Dec collect+build ran (draft 148, 31 items). 3 Dec early check: 0 EOF log lines 2 Dec 04:00 to 3 Dec 04:20; issue 148 sent 2 Dec 08:00; 3 Dec collect+build ran (draft 149, 29 items). 4 Dec: can't tell yet for the last day. 0 EOF log lines 3 Dec 04:00 to 4 Dec 04:20; issue 149 sent 3 Dec 08:00; 4 Dec collect+build ran (draft 150, 32 items) but the 4 Dec send is at 08:00. Re-check Mon 7 Dec for the 4 Dec send (attempt 1 of 3)."
+      "notes": "Ainsley's PR. 30 Nov early check: 0 EOF log lines 27 Nov 08:25 to 30 Nov 04:20 vs 129 in the 4 days before (127 resend webhook). 27 Nov issue 145 sent; 30 Nov draft 146 built. 1 Dec early check: still 0 EOF lines through 1 Dec 04:20; 1 Dec collect+build ran (draft 147, 26 items). 2 Dec early check: still 0 EOF log lines since deploy (27 Nov 08:20 to 2 Dec 04:20); 2 Dec collect+build ran (draft 148, 31 items). 3 Dec early check: 0 EOF log lines 2 Dec 04:00 to 3 Dec 04:20; issue 148 sent 2 Dec 08:00; 3 Dec collect+build ran (draft 149, 29 items). 4 Dec: can't tell yet for the last day. 0 EOF log lines 3 Dec 04:00 to 4 Dec 04:20; issue 149 sent 3 Dec 08:00; 4 Dec collect+build ran (draft 150, 32 items) but the 4 Dec send is at 08:00. Re-check Mon 7 Dec for the 4 Dec send (attempt 1 of 3). 7 Dec: PASSED. 0 EOF log lines from deploy to 7 Dec 04:20 (129 in the 4 days before); issues 145-150 sent every weekday 27 Nov-4 Dec (150 sent 4 Dec 08:00:35, 302 recipients). #341 labelled verified. https://github.com/ainsleyclark/godaily/pull/341#issuecomment-7471638388"
     },
     {
       "id": "L8",
@@ -190,10 +194,10 @@
       "kind": "verify",
       "ref": "https://github.com/ainsleyclark/godaily/pull/346",
       "check": "From deploy to 11 Dec every weekday has a draft by 02:05 UTC, and every 'failed, retrying' log line is followed by a successful collect or build in the same request",
-      "due": "2026-12-07",
+      "due": "2026-12-08",
       "status": "open",
       "attempts": 0,
-      "notes": "Waiting on merge (draft PR opened 2 Dec). First check after the first collect/build post-deploy; final pass needs the window through 11 Dec. The retry path only runs on a failure, so it may not be exercised. 2 Dec: first check for focus #344; pass on the first collect+build after deploy, then the rest of the window to 11 Dec becomes a background check. 2 Dec 08:55: Ainsley asked for send to be retried too ('go with 1 and make it consistent'); added in a2f49a2. Also verify per the PR's updated Verification block: a sent issue by 08:05 each weekday and no double sends. 3 Dec: #346 still an unmerged draft; no new review comments. Ainsley was told on Slack 2 Dec. 4 Dec: #346 still an unmerged draft; can't run until merged and deployed."
+      "notes": "Waiting on merge (draft PR opened 2 Dec). First check after the first collect/build post-deploy; final pass needs the window through 11 Dec. The retry path only runs on a failure, so it may not be exercised. 2 Dec: first check for focus #344; pass on the first collect+build after deploy, then the rest of the window to 11 Dec becomes a background check. 2 Dec 08:55: Ainsley asked for send to be retried too ('go with 1 and make it consistent'); added in a2f49a2. Also verify per the PR's updated Verification block: a sent issue by 08:05 each weekday and no double sends. 3 Dec: #346 still an unmerged draft; no new review comments. Ainsley was told on Slack 2 Dec. 4 Dec: #346 still an unmerged draft; can't run until merged and deployed. 7 Dec: #346 still an unmerged draft; can't run until merged and deployed."
     }
   ],
   "closed_loops": []

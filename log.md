@@ -136,3 +136,22 @@ Noticed:
 Prep: #347 prep from 3 Dec still stands (pass `groupIntoSections(selected)` to `synthesiseDigestMeta`; branch after #346 merges).
 Skill notes:
 - verify.md's "When code is actually running" could say that production is redeployed with the same commit almost daily, so "the newest deployment" isn't the merge's deployment; match by commit SHA.
+
+### Run 2026-12-07
+Focus: #344 Retry collect and build after failures, stage merge (no change: PR #346 still a draft waiting for Ainsley since 2 Dec)
+Did:
+- Production: 0 runtime errors in 72h; 58 info lines in 24h. healthz ok. 7 Dec 01:00 collect and 02:00 build ran on dpl_GSxVsbMr (5ebf8bf). Draft 151 (7 Dec) has a subject, an intro and 38 items; the intro names only stories in the issue (cmd/go deprecations proposal 30550, ssh-mldsa87-p384 proposal 30686, age post-quantum post 30569, Mastodon authorized_keys note 30632, Argo advisories 30547/30548). Issue 150 sent 4 Dec 08:00:35.
+- #341 background check passed: 0 `EOF` log lines from deploy to 7 Dec, every weekday 27 Nov-4 Dec sent. Labelled verified. https://github.com/ainsleyclark/godaily/pull/341#issuecomment-7471638388
+- Answered Ainsley's "I thought this is being fixed in 346?" on #344 and pointed him at his open review thread on #346 (send-retry comment: keep, trim or drop). https://github.com/ainsleyclark/godaily/issues/344#issuecomment-7471639862
+- New bug #363: LinkedIn self-engagement check (reactions and reshares) returns 404 for every LinkedIn post on 5-7 Dec, so his own likes/reposts aren't subtracted. Added to the backlog. https://github.com/ainsleyclark/godaily/issues/363
+- No Slack: nothing broke, no check failed, not Friday, and the #346 wait was already announced.
+Noticed:
+- #349 (jobs in discussion): draft 151 discussion has three near-identical golangbridge "Paid task" posts by the same author (30852, 30853, 30854: "Paid task: independent Go or Rust implementation ... (€100)"). They are paid gigs in an editorial section, and also a near-duplicate case for #357.
+- #355 (HN job titles): draft 151 item 30521 title ends "...Full-time | VISA..." (cut). Same source.
+- #361: draft 151 Mastodon titles keep `# golang`, `# json`, `# NixOS` fragments (30754, 30632).
+- Off-topic in draft 151: 30693/30699 (two identical WorkBuddy-to-OpenAI gateway repos in trending), 30740 (leetcode short), 30636 (Advent of Code in Python). Not filed.
+- Main is 5ebf8bf (#343 Dependabot merged 4 Dec, #362 MCP subscriptions fix merged 4 Dec). Main checks: 12 success, 6 skipped. Production redeployed 5ebf8bf again at 03:01 7 Dec (dpl_PUp1T3qU).
+- A tool call to Vercel logs returned a Cloudflare 502 once; the retry worked.
+Prep: #347 prep from 3 Dec still stands (pass `groupIntoSections(selected)` to `synthesiseDigestMeta` in `pkg/services/digest/build.go`; branch after #346 merges).
+Skill notes:
+- The skill doesn't say what to do when a non-autopilot Claude session (footer, no `**Autopilot:**` prefix) asks Ainsley a question on the focus PR. I treated it as part of the existing "merge" wait rather than a new question, so no Slack.
